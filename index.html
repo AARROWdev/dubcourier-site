@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DubCourier: Coming soon</title>
+  <meta name="description" content="Exclusive promo delivery for record labels. Send releases to your DJ list, DJs listen, rate and download, and you see who did what. Built by a label, for labels.">
+  <meta name="theme-color" content="#0A0B0D">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://dubcourier.com/">
+
+  <!-- Link previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DubCourier">
+  <meta property="og:title" content="DubCourier: Exclusive promo delivery for record labels">
+  <meta property="og:description" content="Send releases to your DJ list. DJs listen, rate and download. You see who did what. Built by a label, for labels.">
+  <meta property="og:url" content="https://dubcourier.com/">
+  <meta property="og:image" content="https://dubcourier.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DubCourier logo on a black background with the tagline Exclusive promo delivery for record labels">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DubCourier: Exclusive promo delivery for record labels">
+  <meta name="twitter:description" content="Send releases to your DJ list. DJs listen, rate and download. You see who did what.">
+  <meta name="twitter:image" content="https://dubcourier.com/og-image.png">
+
+  <!-- Icons -->
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/app-icon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/app-icon-180.png">
+
+  <!-- Brand font (Manrope) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#signup">Skip to early access sign-up</a>
+
+  <main class="wrap">
+    <header class="brand">
+      <img class="logo" src="assets/dubcourier-logo-on-dark.png" width="1176" height="272" alt="DubCourier">
+    </header>
+
+    <section class="hero" aria-labelledby="tagline">
+      <p class="eyebrow">Coming soon</p>
+      <h1 id="tagline">Exclusive promo delivery for record labels</h1>
+      <p class="pitch">Send releases to your DJ list. DJs listen, rate and download. You see who did what.</p>
+      <p class="pitch pitch-2">Built by a label, for labels.</p>
+    </section>
+
+    <section class="signup" id="signup" aria-labelledby="signup-title">
+      <h2 id="signup-title">Labels: get early access</h2>
+      <div class="signup-body">
+        <form class="form" id="signup-form" method="POST" action="https://manifestdnb.com/dc-signup.php">
+          <label class="sr-only" for="email">Your email address</label>
+          <input class="field" id="email" name="email" type="email" required autocomplete="email" maxlength="254" placeholder="Your label email" aria-describedby="fine">
+          <!-- Honeypot: hidden from people, filled in only by bots. -->
+          <div class="hp" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn" id="signup-btn" type="submit">Get early access</button>
+        </form>
+        <p class="status" id="signup-status" role="alert" hidden></p>
+        <p class="fine" id="fine">We only use your email to contact you about DubCourier.</p>
+      </div>
+    </section>
+    <script>
+      // Enhancement only: without JavaScript the form posts normally to dc-signup.php, which redirects to thanks.html.
+      (function () {
+        var form = document.getElementById('signup-form');
+        var btn = document.getElementById('signup-btn');
+        var status = document.getElementById('signup-status');
+        var body = form.parentNode;
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          btn.disabled = true;
+          status.hidden = true;
+          fetch('https://manifestdnb.com/dc-signup.php', {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: new FormData(form)
+          }).then(function (r) {
+            return r.json().catch(function () { return { ok: false, message: 'Something went wrong. Please try again in a moment.' }; });
+          }).then(function (d) {
+            if (d.ok) {
+              body.innerHTML = '<p class="thanks" role="status" tabindex="-1">You’re on the list.</p>';
+              body.querySelector('.thanks').focus();
+            } else {
+              status.textContent = d.message;
+              status.hidden = false;
+              btn.disabled = false;
+            }
+          }).catch(function () {
+            status.textContent = 'Something went wrong. Please check your connection and try again.';
+            status.hidden = false;
+            btn.disabled = false;
+          });
+        });
+      })();
+    </script>
+
+    <div class="loader" aria-hidden="true">
+      <img src="assets/dubcourier-loader-wave.svg" width="56" height="56" alt="">
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>&copy; DubCourier</p>
+  </footer>
+</body>
+</html>
