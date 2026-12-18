@@ -431,6 +431,13 @@ h1 {
   font-size: 13px;
 }
 .foot p { margin: 0; }
+.foot a { color: inherit; }
+
+/* Privacy page: the sign-up card's surface and type, left-aligned for reading. */
+.policy { text-align: left; }
+.policy h2 { margin-top: 28px; }
+.policy h2:first-child { margin-top: 0; }
+.policy a { color: var(--dc-accent); }
 
 @media (max-width: 480px) {
   .wrap { padding-left: 20px; padding-right: 20px; }
